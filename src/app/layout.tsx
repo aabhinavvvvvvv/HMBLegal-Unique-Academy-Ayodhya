@@ -86,7 +86,7 @@ const schoolJsonLd = {
     addressCountry: site.address.country,
   },
   parentOrganization: { "@type": "EducationalOrganization", name: site.group, foundingDate: String(site.groupFounded) },
-  ...(site.phone ? { telephone: site.phone.display } : {}),
+  ...(site.phones.length > 0 ? { telephone: site.phones.map((p) => p.display) } : {}),
   ...(site.email ? { email: site.email.display } : {}),
 };
 

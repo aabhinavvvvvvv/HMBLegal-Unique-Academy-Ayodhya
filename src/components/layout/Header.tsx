@@ -65,11 +65,18 @@ export function Header() {
             The {ordinal(site.branchNumber)} branch of the {site.group} <span className="text-gold-soft">·</span> Legacy since{" "}
             {site.groupFounded}
           </p>
-          {site.phone && (
-            <a href={site.phone.href} className="link-underline inline-flex items-center gap-2 hover:text-paper">
-              <Phone aria-hidden="true" className="size-3.5 text-gold-soft" />
-              {site.phone.display}
-            </a>
+          {site.phones.length > 0 && (
+            <div className="inline-flex items-center gap-2">
+              <Phone aria-hidden="true" className="size-3.5 shrink-0 text-gold-soft" />
+              {site.phones.map((p, i) => (
+                <span key={p.href} className="inline-flex items-center gap-2">
+                  {i > 0 && <span aria-hidden="true" className="text-gold-soft/60">·</span>}
+                  <a href={p.href} className="link-underline hover:text-paper">
+                    {p.display}
+                  </a>
+                </span>
+              ))}
+            </div>
           )}
         </div>
       </div>
@@ -371,11 +378,18 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
                 <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-maroon" />
                 {site.address.display}
               </p>
-              {site.phone && (
-                <a href={site.phone.href} className="mt-2 flex items-center gap-2 font-semibold text-ink">
+              {site.phones.length > 0 && (
+                <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold text-ink">
                   <Phone aria-hidden="true" className="size-4 shrink-0 text-maroon" />
-                  {site.phone.display}
-                </a>
+                  {site.phones.map((p, i) => (
+                    <span key={p.href} className="inline-flex items-center gap-2.5">
+                      {i > 0 && <span aria-hidden="true" className="text-muted">·</span>}
+                      <a href={p.href} className="link-underline">
+                        {p.display}
+                      </a>
+                    </span>
+                  ))}
+                </div>
               )}
             </div>
           </nav>

@@ -3,7 +3,16 @@
 Official website of **Unique Academy, Ayodhya Branch** — the seventh branch of the Unique Group of Schools.
 *Come Unique, Be Unique.*
 
-Built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4 and Motion.
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4 and Motion. Forms are delivered
+through [Web3Forms](https://web3forms.com). Hosted on Vercel at
+[uniqueacademyayodhya.com](https://uniqueacademyayodhya.com).
+
+| Service | Used for |
+|---|---|
+| [Vercel](https://vercel.com) | Hosting and HTTPS |
+| [Web3Forms](https://web3forms.com) | Emailing admission enquiries and contact messages to the school |
+| [Hostinger](https://www.hostinger.com) | Domain registration and DNS |
+| Google Maps | Map on the Contact page |
 
 ---
 
@@ -95,9 +104,27 @@ connected yet. It never pretends the message was sent.
 
 ## Deploy
 
-**Vercel (recommended):** import the repository, add the environment variables above, deploy.
+**Vercel:** import the repository and deploy. No environment variables are required:
+
+- The Web3Forms key is built in.
+- The site URL defaults to `https://uniqueacademyayodhya.com`. Set `NEXT_PUBLIC_SITE_URL` only to use a different
+  domain, then redeploy, since it is read at build time.
+
 Any Node host also works: `npm run build && npm start` behind a reverse proxy.
-Set `NEXT_PUBLIC_SITE_URL` so canonical URLs, the sitemap and social previews use the real domain.
+
+**Domain (Hostinger DNS → Vercel):**
+
+| Type | Name | Value |
+|---|---|---|
+| A | `@` | `216.198.79.1` |
+| CNAME | `www` | the project-specific value shown under Vercel → Settings → Domains |
+
+`uniqueacademyayodhya.com` is the primary domain, and `www` redirects to it.
+
+**Before going live with Web3Forms:**
+
+- Check that the recipient inbox in Web3Forms → Settings is the school's address.
+- If its domain allow-list is on, add `uniqueacademyayodhya.com`.
 
 ## Structure
 

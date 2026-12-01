@@ -9,6 +9,7 @@ import { VisionMission } from "@/components/sections/VisionMission";
 import { BeyondClassroom } from "@/components/sections/BeyondClassroom";
 import { MeetTheFuture } from "@/components/sections/MeetTheFuture";
 import { PromiseSection } from "@/components/sections/PromiseSection";
+import { DirectorMessage } from "@/components/sections/DirectorMessage";
 import { WelcomeCta } from "@/components/sections/WelcomeCta";
 
 export default function HomePage() {
@@ -25,6 +26,7 @@ export default function HomePage() {
       <BeyondClassroom />
       <MeetTheFuture />
       <PromiseSection />
+      <DirectorMessage id="director-message" tone="paper" />
       <WelcomeCta />
     </>
   );

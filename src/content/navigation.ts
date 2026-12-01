@@ -10,6 +10,7 @@ export const mainNav: NavItem[] = [
     href: "/about",
     children: [
       { label: "Our Story", href: "/about", description: "A legacy of education since 1998" },
+      { label: "Director’s Message", href: "/about#director-message", description: "A welcome from Rajeeva Tripathi" },
       { label: "Our Journey", href: "/about#journey", description: "From 1998 to Ayodhya, the 7th branch" },
       { label: "The Unique Difference", href: "/about#difference", description: "Rooted in values, ready for the future" },
       { label: "Vision & Mission", href: "/vision-mission", description: "What we are building, and why" },

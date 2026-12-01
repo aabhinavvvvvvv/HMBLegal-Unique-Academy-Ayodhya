@@ -7,6 +7,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Counter } from "@/components/motion/Counter";
 import { JourneyTimeline } from "@/components/sections/JourneyTimeline";
 import { UniqueDifference } from "@/components/sections/UniqueDifference";
+import { DirectorMessage } from "@/components/sections/DirectorMessage";
 import { Motto } from "@/components/sections/Motto";
 import { WelcomeCta } from "@/components/sections/WelcomeCta";
 import { ButtonLink } from "@/components/ui/Button";
@@ -93,6 +94,7 @@ export default function AboutPage() {
 
       <JourneyTimeline id="journey" />
       <UniqueDifference id="difference" />
+      <DirectorMessage id="director-message" tone="paper" />
       <Motto />
 
       <section className="bg-paper py-20 sm:py-24" aria-label="Continue exploring">

@@ -7,7 +7,7 @@ import { Rays } from "@/components/ui/Rays";
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const contactLines = [site.phone, site.email, site.whatsapp].filter(Boolean);
+  const contactLines = [...site.phones, site.email, site.whatsapp].filter(Boolean);
 
   return (
     <footer className="relative overflow-hidden bg-night text-paper/75">

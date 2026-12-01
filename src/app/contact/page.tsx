@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { mapsDirectionsUrl, site } from "@/content/site";
+import { mapsDirectionsUrl, site, type ContactChannel } from "@/content/site";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { MapCard } from "@/components/sections/MapCard";
@@ -15,12 +15,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-type Card = { icon: LucideIcon; title: string; body: string; href?: string; external?: boolean };
+type Card = {
+  icon: LucideIcon;
+  title: string;
+  body?: string;
+  href?: string;
+  external?: boolean;
+  links?: ContactChannel[];
+};
 
 export default function ContactPage() {
   const cards: Card[] = [
     { icon: MapPin, title: "Visit us", body: site.address.display, href: mapsDirectionsUrl, external: true },
-    ...(site.phone ? [{ icon: Phone, title: "Call", body: site.phone.display, href: site.phone.href }] : []),
+    ...(site.phones.length > 0 ? [{ icon: Phone, title: "Call", links: site.phones }] : []),
     ...(site.email ? [{ icon: Mail, title: "Email", body: site.email.display, href: site.email.href }] : []),
     ...(site.hours ? [{ icon: Clock, title: "School hours", body: site.hours }] : []),
   ];
@@ -50,7 +57,20 @@ export default function ContactPage() {
                     </span>
                     <span>
                       <span className="block text-[0.7rem] font-bold uppercase tracking-[0.22em] text-muted">{c.title}</span>
-                      <span className="mt-1 block text-lg text-ink">{c.body}</span>
+                      {c.links ? (
+                        <span className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-lg text-ink">
+                          {c.links.map((l, i) => (
+                            <span key={l.href} className="inline-flex items-center gap-2.5">
+                              {i > 0 && <span aria-hidden="true" className="text-muted">·</span>}
+                              <a href={l.href} className="link-underline hover:text-maroon">
+                                {l.display}
+                              </a>
+                            </span>
+                          ))}
+                        </span>
+                      ) : (
+                        <span className="mt-1 block text-lg text-ink">{c.body}</span>
+                      )}
                     </span>
                   </>
                 );
@@ -66,7 +86,9 @@ export default function ContactPage() {
                         {c.external && <span className="sr-only">(opens Google Maps in a new tab)</span>}
                       </a>
                     ) : (
-                      <div className="flex items-center gap-5 rounded-2xl border border-line p-5">{inner}</div>
+                      <div className="group flex items-center gap-5 rounded-2xl border border-line p-5 transition-colors duration-300 hover:border-maroon/30 hover:bg-stone">
+                        {inner}
+                      </div>
                     )}
                   </StaggerItem>
                 );

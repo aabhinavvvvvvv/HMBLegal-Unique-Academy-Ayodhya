@@ -200,12 +200,9 @@ export function EnquiryForm({ kind, submitLabel }: { kind: Kind; submitLabel?: s
               {status === "not_configured" && (
                 <Notice>
                   Online enquiries are not connected yet, so your message could not be sent.{" "}
-                  {site.phone ? (
+                  {site.phones.length > 0 ? (
                     <>
-                      Please call the school on{" "}
-                      <a href={site.phone.href} className="font-semibold text-maroon underline">
-                        {site.phone.display}
-                      </a>
+                      Please call the school on <PhoneLinks />
                       {site.email && (
                         <>
                           {" "}or email{" "}
@@ -229,13 +226,9 @@ export function EnquiryForm({ kind, submitLabel }: { kind: Kind; submitLabel?: s
               {status === "failed" && (
                 <Notice>
                   Something went wrong while sending. Please check your connection and try again
-                  {site.phone ? (
+                  {site.phones.length > 0 ? (
                     <>
-                      , or call us on{" "}
-                      <a href={site.phone.href} className="font-semibold text-maroon underline">
-                        {site.phone.display}
-                      </a>
-                      .
+                      , or call us on <PhoneLinks />.
                     </>
                   ) : (
                     <>, or visit us at {site.address.display}.</>
@@ -247,6 +240,21 @@ export function EnquiryForm({ kind, submitLabel }: { kind: Kind; submitLabel?: s
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function PhoneLinks() {
+  return (
+    <>
+      {site.phones.map((p, i) => (
+        <span key={p.href}>
+          {i > 0 && " or "}
+          <a href={p.href} className="font-semibold text-maroon underline">
+            {p.display}
+          </a>
+        </span>
+      ))}
+    </>
   );
 }
 

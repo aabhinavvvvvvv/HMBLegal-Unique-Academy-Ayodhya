@@ -41,13 +41,16 @@ export const site = {
   },
 
   /**
-   * Google Maps search used for the map embed and the "Get directions" link.
-   * Replace with the school's exact Google Maps place link once available.
+   * Google Maps search used for the map embed; `mapsDirectionsUrl` points to the school's Google Maps pin.
    */
   mapQuery: "Beniganj, Ayodhya, Uttar Pradesh",
 
-  phone: { label: "Phone", display: "+91 70428 21489", href: "tel:+917042821489" } as ContactChannel | null,
-  email: { label: "Email", display: "info@hmblegal.com", href: "mailto:info@hmblegal.com" } as ContactChannel | null,
+  phones: [
+    { label: "Phone", display: "+91 94513 70117", href: "tel:+919451370117" },
+    { label: "Phone", display: "+91 94151 88705", href: "tel:+919415188705" },
+  ] as ContactChannel[],
+  /** Pending confirmation of the official Unique Academy email address. */
+  email: null as ContactChannel | null,
 
   /** Not yet provided — add when available and they will appear site-wide. */
   whatsapp: null as ContactChannel | null,
@@ -55,10 +58,8 @@ export const site = {
   social: [] as { label: string; href: string }[],
 } as const;
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://uniqueacademyayodhya.com").replace(/\/$/, "");
 
-export const mapsDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${site.address.display}, ${site.address.region}`,
-)}`;
+export const mapsDirectionsUrl = "https://maps.app.goo.gl/keTquG81u2JVw3L38";
 
 export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=15&output=embed`;

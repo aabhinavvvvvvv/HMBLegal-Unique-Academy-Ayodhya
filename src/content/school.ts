@@ -212,3 +212,24 @@ export const welcome = {
   title: "Welcome to the Unique Journey",
   lines: ["The legacy began in 1998.", "The journey continues in Ayodhya.", "The future begins with your child."],
 };
+
+/* ----------------------------------------------------- Director's Message */
+
+export const directorMessage = {
+  eyebrow: "From the Director’s Desk",
+  title: "Director’s Message",
+  salutation: "Dear Students, Parents, Teachers and Well-wishers,",
+  paragraphs: [
+    "It gives me great joy to welcome you to the Unique family.",
+    "Since 1998, when our first branch opened in Nawabganj, Unique has grown from a small beginning into a group of seven schools. Ayodhya is our 7th branch. This growth rests on the trust that parents place in us and on the dedication of our teachers. We are grateful for both.",
+    'Our motto is "सा विद्या या विमुक्तये": that alone is knowledge which liberates. It guides everything we do. For us, education is more than marks and certificates. True learning frees the mind from fear, ignorance and narrow thinking. It gives children the confidence to think independently, speak with clarity and act with integrity, so they grow into responsible citizens who honour our values and embrace the future.',
+    "To our students: dream big, work hard and never stop asking questions. Every one of you is special, and every one of you has something unique to offer the world.",
+    "To our parents: thank you for choosing us. Your partnership is the strongest foundation of your child’s success. We promise to nurture your child with care, guidance and high standards.",
+    "To our teachers and staff: your commitment shapes young lives every day. Thank you for the passion and patience you bring to the classroom.",
+    "Together, let us continue to build a school where every child is encouraged to shine.",
+  ],
+  mottoLine: "सा विद्या या विमुक्तये",
+  closing: "With warm regards and best wishes,",
+  name: "Rajeeva Tripathi",
+  role: "Director, Unique Group of Schools",
+};

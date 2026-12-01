@@ -201,3 +201,12 @@ export const gallery: GalleryItem[] = [
 ];
 
 export const hasGallery = gallery.length > 0;
+
+/** Leadership portrait stored in /public/director_image.jpg. */
+export const directorPhoto: Photo = {
+  src: "/director_image.jpg",
+  width: 380,
+  height: 414,
+  position: "50% 20%",
+  alt: "Rajeeva Tripathi, Director, Unique Group of Schools",
+};

@@ -111,13 +111,20 @@ export default function AdmissionsPage() {
                     <span className="text-graphite">{site.address.display}</span>
                   </span>
                 </p>
-                {site.phone && (
-                  <p className="mt-3 flex items-center gap-3">
-                    <Phone aria-hidden="true" className="size-5 shrink-0 text-maroon" />
-                    <a href={site.phone.href} className="link-underline font-semibold text-ink">
-                      {site.phone.display}
-                    </a>
-                  </p>
+                {site.phones.length > 0 && (
+                  <div className="mt-3 flex items-start gap-3">
+                    <Phone aria-hidden="true" className="mt-1 size-5 shrink-0 text-maroon" />
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      {site.phones.map((p, i) => (
+                        <span key={p.href} className="inline-flex items-center gap-2.5">
+                          {i > 0 && <span aria-hidden="true" className="text-muted">·</span>}
+                          <a href={p.href} className="link-underline font-semibold text-ink">
+                            {p.display}
+                          </a>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 )}
                 {site.email && (
                   <p className="mt-3 flex items-center gap-3">
